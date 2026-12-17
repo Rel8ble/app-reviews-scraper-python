@@ -30,7 +30,7 @@ run = client.actor("rel8ble/app-reviews-scraper").call(run_input={
     "maxReviewsPerApp": 200,
 })
 
-reviews = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+reviews = list(client.dataset(run.default_dataset_id).iterate_items())
 print(f"{len(reviews)} complaints (1-2 stars) since {SINCE}\n")
 
 by_store = defaultdict(list)

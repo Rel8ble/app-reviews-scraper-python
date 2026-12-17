@@ -11,7 +11,7 @@ Paste App Store or Google Play URLs, or bare IDs (`324684580`, `com.spotify.musi
 ## Quick start (Python)
 
 ```bash
-pip install apify-client
+pip install "apify-client>=3"
 ```
 
 ```python
@@ -29,7 +29,7 @@ run = client.actor("rel8ble/app-reviews-scraper").call(run_input={
     "maxReviewsPerApp": 50,
 })
 
-for r in client.dataset(run["defaultDatasetId"]).iterate_items():
+for r in client.dataset(run.default_dataset_id).iterate_items():
     print(r["store"], r["rating"], r["reviewDate"][:10], (r["text"] or "")[:80])
 ```
 
